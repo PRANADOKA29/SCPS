@@ -1,0 +1,242 @@
+[
+  {
+    "sim_id": "SIM-VEH-001",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "DK 1001 PB",
+    "category": "SIVITAS",
+    "vehicle_type": "MOTOR",
+    "holder_label": "Pemegang Sivitas Simulasi 01"
+  },
+  {
+    "sim_id": "SIM-VEH-002",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "DK 1002 PB",
+    "category": "SIVITAS",
+    "vehicle_type": "MOTOR",
+    "holder_label": "Pemegang Sivitas Simulasi 02"
+  },
+  {
+    "sim_id": "SIM-VEH-003",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "DK 1003 PB",
+    "category": "SIVITAS",
+    "vehicle_type": "MOBIL",
+    "holder_label": "Pemegang Sivitas Simulasi 03"
+  },
+  {
+    "sim_id": "SIM-VEH-004",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "DK 1004 PB",
+    "category": "SIVITAS",
+    "vehicle_type": "MOTOR",
+    "holder_label": "Pemegang Sivitas Simulasi 04"
+  },
+  {
+    "sim_id": "SIM-VEH-005",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "DK 1005 PB",
+    "category": "SIVITAS",
+    "vehicle_type": "MOTOR",
+    "holder_label": "Pemegang Sivitas Simulasi 05"
+  },
+  {
+    "sim_id": "SIM-VEH-006",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "DK 1006 PB",
+    "category": "SIVITAS",
+    "vehicle_type": "MOBIL",
+    "holder_label": "Pemegang Sivitas Simulasi 06"
+  },
+  {
+    "sim_id": "SIM-VEH-007",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "DK 1007 PB",
+    "category": "SIVITAS",
+    "vehicle_type": "MOTOR",
+    "holder_label": "Pemegang Sivitas Simulasi 07"
+  },
+  {
+    "sim_id": "SIM-VEH-008",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "DK 1008 PB",
+    "category": "SIVITAS",
+    "vehicle_type": "MOTOR",
+    "holder_label": "Pemegang Sivitas Simulasi 08"
+  },
+  {
+    "sim_id": "SIM-VEH-009",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "DK 1009 PB",
+    "category": "SIVITAS",
+    "vehicle_type": "MOBIL",
+    "holder_label": "Pemegang Sivitas Simulasi 09"
+  },
+  {
+    "sim_id": "SIM-VEH-010",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "DK 1010 PB",
+    "category": "SIVITAS",
+    "vehicle_type": "MOTOR",
+    "holder_label": "Pemegang Sivitas Simulasi 10"
+  },
+  {
+    "sim_id": "SIM-VEH-011",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "DK 1011 PB",
+    "category": "SIVITAS",
+    "vehicle_type": "MOTOR",
+    "holder_label": "Pemegang Sivitas Simulasi 11"
+  },
+  {
+    "sim_id": "SIM-VEH-012",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "DK 1012 PB",
+    "category": "SIVITAS",
+    "vehicle_type": "MOBIL",
+    "holder_label": "Pemegang Sivitas Simulasi 12"
+  },
+  {
+    "sim_id": "SIM-VEH-013",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "DK 1013 PB",
+    "category": "SIVITAS",
+    "vehicle_type": "MOTOR",
+    "holder_label": "Pemegang Sivitas Simulasi 13"
+  },
+  {
+    "sim_id": "SIM-VEH-014",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "DK 1014 PB",
+    "category": "SIVITAS",
+    "vehicle_type": "MOTOR",
+    "holder_label": "Pemegang Sivitas Simulasi 14"
+  },
+  {
+    "sim_id": "SIM-VEH-015",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "DK 1015 PB",
+    "category": "SIVITAS",
+    "vehicle_type": "MOBIL",
+    "holder_label": "Pemegang Sivitas Simulasi 15"
+  },
+  {
+    "sim_id": "SIM-VEH-016",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "DK 1016 PB",
+    "category": "SIVITAS",
+    "vehicle_type": "MOTOR",
+    "holder_label": "Pemegang Sivitas Simulasi 16"
+  },
+  {
+    "sim_id": "SIM-VEH-017",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "DK 1017 PB",
+    "category": "SIVITAS",
+    "vehicle_type": "MOTOR",
+    "holder_label": "Pemegang Sivitas Simulasi 17"
+  },
+  {
+    "sim_id": "SIM-VEH-018",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "DK 1018 PB",
+    "category": "SIVITAS",
+    "vehicle_type": "MOBIL",
+    "holder_label": "Pemegang Sivitas Simulasi 18"
+  },
+  {
+    "sim_id": "SIM-VEH-019",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "DK 1019 PB",
+    "category": "SIVITAS",
+    "vehicle_type": "MOTOR",
+    "holder_label": "Pemegang Sivitas Simulasi 19"
+  },
+  {
+    "sim_id": "SIM-VEH-020",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "DK 1020 PB",
+    "category": "SIVITAS",
+    "vehicle_type": "MOTOR",
+    "holder_label": "Pemegang Sivitas Simulasi 20"
+  },
+  {
+    "sim_id": "SIM-VEH-021",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "B 1102 KBH",
+    "category": "TAMU",
+    "vehicle_type": "MOBIL",
+    "holder_label": "Tamu Simulasi 01"
+  },
+  {
+    "sim_id": "SIM-VEH-022",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "B 1103 KBH",
+    "category": "TAMU",
+    "vehicle_type": "MOTOR",
+    "holder_label": "Tamu Simulasi 02"
+  },
+  {
+    "sim_id": "SIM-VEH-023",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "B 1104 KBH",
+    "category": "TAMU",
+    "vehicle_type": "MOTOR",
+    "holder_label": "Tamu Simulasi 03"
+  },
+  {
+    "sim_id": "SIM-VEH-024",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "B 1105 KBH",
+    "category": "TAMU",
+    "vehicle_type": "MOBIL",
+    "holder_label": "Tamu Simulasi 04"
+  },
+  {
+    "sim_id": "SIM-VEH-025",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "B 1106 KBH",
+    "category": "TAMU",
+    "vehicle_type": "MOTOR",
+    "holder_label": "Tamu Simulasi 05"
+  },
+  {
+    "sim_id": "SIM-VEH-026",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "B 1107 KBH",
+    "category": "TAMU",
+    "vehicle_type": "MOTOR",
+    "holder_label": "Tamu Simulasi 06"
+  },
+  {
+    "sim_id": "SIM-VEH-027",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "B 1108 KBH",
+    "category": "TAMU",
+    "vehicle_type": "MOBIL",
+    "holder_label": "Tamu Simulasi 07"
+  },
+  {
+    "sim_id": "SIM-VEH-028",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "B 1109 KBH",
+    "category": "TAMU",
+    "vehicle_type": "MOTOR",
+    "holder_label": "Tamu Simulasi 08"
+  },
+  {
+    "sim_id": "SIM-VEH-029",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "B 1110 KBH",
+    "category": "TAMU",
+    "vehicle_type": "MOTOR",
+    "holder_label": "Tamu Simulasi 09"
+  },
+  {
+    "sim_id": "SIM-VEH-030",
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+    "plate_number": "B 1111 KBH",
+    "category": "TAMU",
+    "vehicle_type": "MOBIL",
+    "holder_label": "Tamu Simulasi 10"
+  }
+]

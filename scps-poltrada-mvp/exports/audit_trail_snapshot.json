@@ -1,0 +1,1358 @@
+[
+  {
+    "id": 80,
+    "timestamp": "2026-12-03T11:58:11.269647",
+    "event_type": "AUDIT_LOG_RESET",
+    "actor": "ADMIN_SIMULATION",
+    "plate_number": null,
+    "reason": "Database demo dikembalikan ke kondisi seed awal.",
+    "detail": {
+      "preserved_append_only_audit_history": true
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 79,
+    "timestamp": "2026-12-03T11:58:11.252503",
+    "event_type": "MANUAL_OVERRIDE_REJECTED",
+    "actor": "ab",
+    "plate_number": null,
+    "reason": "Override ditolak: operator minimal 3 karakter dan alasan minimal 5 karakter.",
+    "detail": {
+      "action": "OPEN_GATE"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 78,
+    "timestamp": "2026-12-03T11:58:11.240588",
+    "event_type": "MANUAL_GATE_OVERRIDE",
+    "actor": "QC-OP-01",
+    "plate_number": null,
+    "reason": "Uji override simulasi",
+    "detail": {
+      "action": "OPEN_GATE"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 77,
+    "timestamp": "2026-12-03T11:58:11.231111",
+    "event_type": "AREA_FULL",
+    "actor": "SYSTEM",
+    "plate_number": "B1112KBH",
+    "reason": "Parking area has reached its total capacity",
+    "detail": {
+      "code": "AREA_FULL",
+      "gate_action": "STAY_CLOSED",
+      "gate_lane": "IN_GATE",
+      "occupancy": {
+        "available_total": 0,
+        "capacity": 25,
+        "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+        "occupied_total": 25,
+        "sivitas_count": 15,
+        "tamu_count": 10
+      },
+      "reason": "CAPACITY_REACHED"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 76,
+    "timestamp": "2026-12-03T11:58:11.221956",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1111 KBH",
+    "reason": null,
+    "detail": {
+      "category": "TAMU",
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "IN_GATE",
+      "qr_token": "QR-SIM-cee69bdeed5741259694613dc3e633cf",
+      "session_id": 39,
+      "sim_id": "SIM-VEH-030",
+      "vehicle_type": "MOBIL"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 75,
+    "timestamp": "2026-12-03T11:58:11.215729",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1110 KBH",
+    "reason": null,
+    "detail": {
+      "category": "TAMU",
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "IN_GATE",
+      "qr_token": "QR-SIM-663e223e2f8d49dfa711239d3f82cda5",
+      "session_id": 38,
+      "sim_id": "SIM-VEH-029",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 74,
+    "timestamp": "2026-12-03T11:58:11.209498",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1109 KBH",
+    "reason": null,
+    "detail": {
+      "category": "TAMU",
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "IN_GATE",
+      "qr_token": "QR-SIM-8e4b0c2b39f2432e998bd2203d1a74ae",
+      "session_id": 37,
+      "sim_id": "SIM-VEH-028",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 73,
+    "timestamp": "2026-12-03T11:58:11.203136",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1108 KBH",
+    "reason": null,
+    "detail": {
+      "category": "TAMU",
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "IN_GATE",
+      "qr_token": "QR-SIM-05ffb2e12144499faf4dffe563544777",
+      "session_id": 36,
+      "sim_id": "SIM-VEH-027",
+      "vehicle_type": "MOBIL"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 72,
+    "timestamp": "2026-12-03T11:58:11.197772",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1107 KBH",
+    "reason": null,
+    "detail": {
+      "category": "TAMU",
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "IN_GATE",
+      "qr_token": "QR-SIM-c3259774fff84cd59a73954f4f35fb73",
+      "session_id": 35,
+      "sim_id": "SIM-VEH-026",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 71,
+    "timestamp": "2026-12-03T11:58:11.191951",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1106 KBH",
+    "reason": null,
+    "detail": {
+      "category": "TAMU",
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "IN_GATE",
+      "qr_token": "QR-SIM-dfaeb18e1dd748e182d898933fbb5a87",
+      "session_id": 34,
+      "sim_id": "SIM-VEH-025",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 70,
+    "timestamp": "2026-12-03T11:58:11.186135",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1105 KBH",
+    "reason": null,
+    "detail": {
+      "category": "TAMU",
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "IN_GATE",
+      "qr_token": "QR-SIM-9fc6388fa60c45bd87cf0e3d55aa0d8a",
+      "session_id": 33,
+      "sim_id": "SIM-VEH-024",
+      "vehicle_type": "MOBIL"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 69,
+    "timestamp": "2026-12-03T11:58:11.180402",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1104 KBH",
+    "reason": null,
+    "detail": {
+      "category": "TAMU",
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "IN_GATE",
+      "qr_token": "QR-SIM-a8d33c04b4654beb8e18d71962f69f58",
+      "session_id": 32,
+      "sim_id": "SIM-VEH-023",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 68,
+    "timestamp": "2026-12-03T11:58:11.173776",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1103 KBH",
+    "reason": null,
+    "detail": {
+      "category": "TAMU",
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "IN_GATE",
+      "qr_token": "QR-SIM-3faf00fba95a4c43b4445cb5843e21cb",
+      "session_id": 31,
+      "sim_id": "SIM-VEH-022",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 67,
+    "timestamp": "2026-12-03T11:58:11.167762",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1102 KBH",
+    "reason": null,
+    "detail": {
+      "category": "TAMU",
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "IN_GATE",
+      "qr_token": "QR-SIM-75cfec79a4834c92b07f14ff82e1b8af",
+      "session_id": 30,
+      "sim_id": "SIM-VEH-021",
+      "vehicle_type": "MOBIL"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 66,
+    "timestamp": "2026-12-03T11:58:11.163605",
+    "event_type": "ANPR_AUTO_GATE_OPEN",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1015 PB",
+    "reason": "Sivitas whitelist terverifikasi; gerbang virtual dibuka otomatis.",
+    "detail": {
+      "direction": "ENTRY",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "preset_id": "SIVITAS_WHITELIST_VALID",
+      "transaction_code": "ENTRY_RECORDED"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 65,
+    "timestamp": "2026-12-03T11:58:11.158710",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1015 PB",
+    "reason": null,
+    "detail": {
+      "category": "SIVITAS",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "qr_token": null,
+      "session_id": 29,
+      "sim_id": "SIM-VEH-015",
+      "vehicle_type": "MOBIL"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 64,
+    "timestamp": "2026-12-03T11:58:11.152646",
+    "event_type": "ANPR_AUTO_GATE_OPEN",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1014 PB",
+    "reason": "Sivitas whitelist terverifikasi; gerbang virtual dibuka otomatis.",
+    "detail": {
+      "direction": "ENTRY",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "preset_id": "SIVITAS_WHITELIST_VALID",
+      "transaction_code": "ENTRY_RECORDED"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 63,
+    "timestamp": "2026-12-03T11:58:11.148030",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1014 PB",
+    "reason": null,
+    "detail": {
+      "category": "SIVITAS",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "qr_token": null,
+      "session_id": 28,
+      "sim_id": "SIM-VEH-014",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 62,
+    "timestamp": "2026-12-03T11:58:11.141518",
+    "event_type": "ANPR_AUTO_GATE_OPEN",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1013 PB",
+    "reason": "Sivitas whitelist terverifikasi; gerbang virtual dibuka otomatis.",
+    "detail": {
+      "direction": "ENTRY",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "preset_id": "SIVITAS_WHITELIST_VALID",
+      "transaction_code": "ENTRY_RECORDED"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 61,
+    "timestamp": "2026-12-03T11:58:11.136335",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1013 PB",
+    "reason": null,
+    "detail": {
+      "category": "SIVITAS",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "qr_token": null,
+      "session_id": 27,
+      "sim_id": "SIM-VEH-013",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 60,
+    "timestamp": "2026-12-03T11:58:11.130584",
+    "event_type": "ANPR_AUTO_GATE_OPEN",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1012 PB",
+    "reason": "Sivitas whitelist terverifikasi; gerbang virtual dibuka otomatis.",
+    "detail": {
+      "direction": "ENTRY",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "preset_id": "SIVITAS_WHITELIST_VALID",
+      "transaction_code": "ENTRY_RECORDED"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 59,
+    "timestamp": "2026-12-03T11:58:11.124822",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1012 PB",
+    "reason": null,
+    "detail": {
+      "category": "SIVITAS",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "qr_token": null,
+      "session_id": 26,
+      "sim_id": "SIM-VEH-012",
+      "vehicle_type": "MOBIL"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 58,
+    "timestamp": "2026-12-03T11:58:11.118471",
+    "event_type": "ANPR_AUTO_GATE_OPEN",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1011 PB",
+    "reason": "Sivitas whitelist terverifikasi; gerbang virtual dibuka otomatis.",
+    "detail": {
+      "direction": "ENTRY",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "preset_id": "SIVITAS_WHITELIST_VALID",
+      "transaction_code": "ENTRY_RECORDED"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 57,
+    "timestamp": "2026-12-03T11:58:11.113836",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1011 PB",
+    "reason": null,
+    "detail": {
+      "category": "SIVITAS",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "qr_token": null,
+      "session_id": 25,
+      "sim_id": "SIM-VEH-011",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 56,
+    "timestamp": "2026-12-03T11:58:11.107435",
+    "event_type": "ANPR_AUTO_GATE_OPEN",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1010 PB",
+    "reason": "Sivitas whitelist terverifikasi; gerbang virtual dibuka otomatis.",
+    "detail": {
+      "direction": "ENTRY",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "preset_id": "SIVITAS_WHITELIST_VALID",
+      "transaction_code": "ENTRY_RECORDED"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 55,
+    "timestamp": "2026-12-03T11:58:11.101936",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1010 PB",
+    "reason": null,
+    "detail": {
+      "category": "SIVITAS",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "qr_token": null,
+      "session_id": 24,
+      "sim_id": "SIM-VEH-010",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 54,
+    "timestamp": "2026-12-03T11:58:11.095949",
+    "event_type": "ANPR_AUTO_GATE_OPEN",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1009 PB",
+    "reason": "Sivitas whitelist terverifikasi; gerbang virtual dibuka otomatis.",
+    "detail": {
+      "direction": "ENTRY",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "preset_id": "SIVITAS_WHITELIST_VALID",
+      "transaction_code": "ENTRY_RECORDED"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 53,
+    "timestamp": "2026-12-03T11:58:11.090563",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1009 PB",
+    "reason": null,
+    "detail": {
+      "category": "SIVITAS",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "qr_token": null,
+      "session_id": 23,
+      "sim_id": "SIM-VEH-009",
+      "vehicle_type": "MOBIL"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 52,
+    "timestamp": "2026-12-03T11:58:11.084213",
+    "event_type": "ANPR_AUTO_GATE_OPEN",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1008 PB",
+    "reason": "Sivitas whitelist terverifikasi; gerbang virtual dibuka otomatis.",
+    "detail": {
+      "direction": "ENTRY",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "preset_id": "SIVITAS_WHITELIST_VALID",
+      "transaction_code": "ENTRY_RECORDED"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 51,
+    "timestamp": "2026-12-03T11:58:11.078790",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1008 PB",
+    "reason": null,
+    "detail": {
+      "category": "SIVITAS",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "qr_token": null,
+      "session_id": 22,
+      "sim_id": "SIM-VEH-008",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 50,
+    "timestamp": "2026-12-03T11:58:11.072920",
+    "event_type": "ANPR_AUTO_GATE_OPEN",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1007 PB",
+    "reason": "Sivitas whitelist terverifikasi; gerbang virtual dibuka otomatis.",
+    "detail": {
+      "direction": "ENTRY",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "preset_id": "SIVITAS_WHITELIST_VALID",
+      "transaction_code": "ENTRY_RECORDED"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 49,
+    "timestamp": "2026-12-03T11:58:11.067656",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1007 PB",
+    "reason": null,
+    "detail": {
+      "category": "SIVITAS",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "qr_token": null,
+      "session_id": 21,
+      "sim_id": "SIM-VEH-007",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 48,
+    "timestamp": "2026-12-03T11:58:11.061500",
+    "event_type": "ANPR_AUTO_GATE_OPEN",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1006 PB",
+    "reason": "Sivitas whitelist terverifikasi; gerbang virtual dibuka otomatis.",
+    "detail": {
+      "direction": "ENTRY",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "preset_id": "SIVITAS_WHITELIST_VALID",
+      "transaction_code": "ENTRY_RECORDED"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 47,
+    "timestamp": "2026-12-03T11:58:11.056696",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1006 PB",
+    "reason": null,
+    "detail": {
+      "category": "SIVITAS",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "qr_token": null,
+      "session_id": 20,
+      "sim_id": "SIM-VEH-006",
+      "vehicle_type": "MOBIL"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 46,
+    "timestamp": "2026-12-03T11:58:11.050401",
+    "event_type": "ANPR_AUTO_GATE_OPEN",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1005 PB",
+    "reason": "Sivitas whitelist terverifikasi; gerbang virtual dibuka otomatis.",
+    "detail": {
+      "direction": "ENTRY",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "preset_id": "SIVITAS_WHITELIST_VALID",
+      "transaction_code": "ENTRY_RECORDED"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 45,
+    "timestamp": "2026-12-03T11:58:11.045301",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1005 PB",
+    "reason": null,
+    "detail": {
+      "category": "SIVITAS",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "qr_token": null,
+      "session_id": 19,
+      "sim_id": "SIM-VEH-005",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 44,
+    "timestamp": "2026-12-03T11:58:11.039638",
+    "event_type": "ANPR_AUTO_GATE_OPEN",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1004 PB",
+    "reason": "Sivitas whitelist terverifikasi; gerbang virtual dibuka otomatis.",
+    "detail": {
+      "direction": "ENTRY",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "preset_id": "SIVITAS_WHITELIST_VALID",
+      "transaction_code": "ENTRY_RECORDED"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 43,
+    "timestamp": "2026-12-03T11:58:11.034415",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1004 PB",
+    "reason": null,
+    "detail": {
+      "category": "SIVITAS",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "qr_token": null,
+      "session_id": 18,
+      "sim_id": "SIM-VEH-004",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 42,
+    "timestamp": "2026-12-03T11:58:11.028140",
+    "event_type": "ANPR_AUTO_GATE_OPEN",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1003 PB",
+    "reason": "Sivitas whitelist terverifikasi; gerbang virtual dibuka otomatis.",
+    "detail": {
+      "direction": "ENTRY",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "preset_id": "SIVITAS_WHITELIST_VALID",
+      "transaction_code": "ENTRY_RECORDED"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 41,
+    "timestamp": "2026-12-03T11:58:11.023024",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1003 PB",
+    "reason": null,
+    "detail": {
+      "category": "SIVITAS",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "qr_token": null,
+      "session_id": 17,
+      "sim_id": "SIM-VEH-003",
+      "vehicle_type": "MOBIL"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 40,
+    "timestamp": "2026-12-03T11:58:11.016570",
+    "event_type": "ANPR_AUTO_GATE_OPEN",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1002 PB",
+    "reason": "Sivitas whitelist terverifikasi; gerbang virtual dibuka otomatis.",
+    "detail": {
+      "direction": "ENTRY",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "preset_id": "SIVITAS_WHITELIST_VALID",
+      "transaction_code": "ENTRY_RECORDED"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 39,
+    "timestamp": "2026-12-03T11:58:11.011120",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1002 PB",
+    "reason": null,
+    "detail": {
+      "category": "SIVITAS",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "qr_token": null,
+      "session_id": 16,
+      "sim_id": "SIM-VEH-002",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 38,
+    "timestamp": "2026-12-03T11:58:11.004602",
+    "event_type": "ANPR_AUTO_GATE_OPEN",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1001 PB",
+    "reason": "Sivitas whitelist terverifikasi; gerbang virtual dibuka otomatis.",
+    "detail": {
+      "direction": "ENTRY",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "preset_id": "SIVITAS_WHITELIST_VALID",
+      "transaction_code": "ENTRY_RECORDED"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 37,
+    "timestamp": "2026-12-03T11:58:10.999689",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1001 PB",
+    "reason": null,
+    "detail": {
+      "category": "SIVITAS",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "qr_token": null,
+      "session_id": 15,
+      "sim_id": "SIM-VEH-001",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 36,
+    "timestamp": "2026-12-03T11:58:10.989280",
+    "event_type": "EXIT_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1111 KBH",
+    "reason": null,
+    "detail": {
+      "billed_hours": 1,
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "OUT_GATE",
+      "session_id": 14,
+      "tariff_amount": 5000
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 35,
+    "timestamp": "2026-12-03T11:58:10.983067",
+    "event_type": "EXIT_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1110 KBH",
+    "reason": null,
+    "detail": {
+      "billed_hours": 1,
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "OUT_GATE",
+      "session_id": 13,
+      "tariff_amount": 2000
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 34,
+    "timestamp": "2026-12-03T11:58:10.977194",
+    "event_type": "EXIT_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1109 KBH",
+    "reason": null,
+    "detail": {
+      "billed_hours": 1,
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "OUT_GATE",
+      "session_id": 12,
+      "tariff_amount": 2000
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 33,
+    "timestamp": "2026-12-03T11:58:10.970679",
+    "event_type": "EXIT_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1108 KBH",
+    "reason": null,
+    "detail": {
+      "billed_hours": 1,
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "OUT_GATE",
+      "session_id": 11,
+      "tariff_amount": 5000
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 32,
+    "timestamp": "2026-12-03T11:58:10.964562",
+    "event_type": "EXIT_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1107 KBH",
+    "reason": null,
+    "detail": {
+      "billed_hours": 1,
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "OUT_GATE",
+      "session_id": 10,
+      "tariff_amount": 2000
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 31,
+    "timestamp": "2026-12-03T11:58:10.958093",
+    "event_type": "EXIT_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1106 KBH",
+    "reason": null,
+    "detail": {
+      "billed_hours": 1,
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "OUT_GATE",
+      "session_id": 9,
+      "tariff_amount": 2000
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 30,
+    "timestamp": "2026-12-03T11:58:10.951879",
+    "event_type": "EXIT_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1105 KBH",
+    "reason": null,
+    "detail": {
+      "billed_hours": 1,
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "OUT_GATE",
+      "session_id": 8,
+      "tariff_amount": 5000
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 29,
+    "timestamp": "2026-12-03T11:58:10.945806",
+    "event_type": "EXIT_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1104 KBH",
+    "reason": null,
+    "detail": {
+      "billed_hours": 1,
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "OUT_GATE",
+      "session_id": 7,
+      "tariff_amount": 2000
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 28,
+    "timestamp": "2026-12-03T11:58:10.939070",
+    "event_type": "EXIT_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1103 KBH",
+    "reason": null,
+    "detail": {
+      "billed_hours": 1,
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "OUT_GATE",
+      "session_id": 6,
+      "tariff_amount": 2000
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 27,
+    "timestamp": "2026-12-03T11:58:10.932399",
+    "event_type": "EXIT_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1102 KBH",
+    "reason": null,
+    "detail": {
+      "billed_hours": 1,
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "OUT_GATE",
+      "session_id": 5,
+      "tariff_amount": 5000
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 26,
+    "timestamp": "2026-12-03T11:58:10.927494",
+    "event_type": "AREA_FULL",
+    "actor": "SYSTEM",
+    "plate_number": "B1112KBH",
+    "reason": "TAMU parking quota has been reached",
+    "detail": {
+      "category": "TAMU",
+      "code": "AREA_FULL",
+      "gate_action": "STAY_CLOSED",
+      "gate_lane": "IN_GATE",
+      "occupancy": {
+        "available_total": 15,
+        "capacity": 25,
+        "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+        "occupied_total": 10,
+        "sivitas_count": 0,
+        "tamu_count": 10
+      },
+      "reason": "CATEGORY_QUOTA_REACHED"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 25,
+    "timestamp": "2026-12-03T11:58:10.918750",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1111 KBH",
+    "reason": null,
+    "detail": {
+      "category": "TAMU",
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "IN_GATE",
+      "qr_token": "QR-SIM-bc36070993504b408e1797f41137c2ce",
+      "session_id": 14,
+      "sim_id": "SIM-VEH-030",
+      "vehicle_type": "MOBIL"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 24,
+    "timestamp": "2026-12-03T11:58:10.912890",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1110 KBH",
+    "reason": null,
+    "detail": {
+      "category": "TAMU",
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "IN_GATE",
+      "qr_token": "QR-SIM-d842d48ee3d1478480bf11fd10d2dab6",
+      "session_id": 13,
+      "sim_id": "SIM-VEH-029",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 23,
+    "timestamp": "2026-12-03T11:58:10.906234",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1109 KBH",
+    "reason": null,
+    "detail": {
+      "category": "TAMU",
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "IN_GATE",
+      "qr_token": "QR-SIM-af0e911a78c3485babf5f8e8f3a80eb1",
+      "session_id": 12,
+      "sim_id": "SIM-VEH-028",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 22,
+    "timestamp": "2026-12-03T11:58:10.899719",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1108 KBH",
+    "reason": null,
+    "detail": {
+      "category": "TAMU",
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "IN_GATE",
+      "qr_token": "QR-SIM-abcdb49ea0fc42cca7b6ad91aaffd184",
+      "session_id": 11,
+      "sim_id": "SIM-VEH-027",
+      "vehicle_type": "MOBIL"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 21,
+    "timestamp": "2026-12-03T11:58:10.893859",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1107 KBH",
+    "reason": null,
+    "detail": {
+      "category": "TAMU",
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "IN_GATE",
+      "qr_token": "QR-SIM-4cd4e6a7891e478bb5464600dea0a764",
+      "session_id": 10,
+      "sim_id": "SIM-VEH-026",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 20,
+    "timestamp": "2026-12-03T11:58:10.888228",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1106 KBH",
+    "reason": null,
+    "detail": {
+      "category": "TAMU",
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "IN_GATE",
+      "qr_token": "QR-SIM-fd180108e8a2434a9dc4c2cdcdc58e2d",
+      "session_id": 9,
+      "sim_id": "SIM-VEH-025",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 19,
+    "timestamp": "2026-12-03T11:58:10.882090",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1105 KBH",
+    "reason": null,
+    "detail": {
+      "category": "TAMU",
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "IN_GATE",
+      "qr_token": "QR-SIM-7c8daa76c5d046959d5faae8b76987a1",
+      "session_id": 8,
+      "sim_id": "SIM-VEH-024",
+      "vehicle_type": "MOBIL"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 18,
+    "timestamp": "2026-12-03T11:58:10.875651",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1104 KBH",
+    "reason": null,
+    "detail": {
+      "category": "TAMU",
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "IN_GATE",
+      "qr_token": "QR-SIM-b0e1ffe2e760446b8ec5da3b6ccd5ec3",
+      "session_id": 7,
+      "sim_id": "SIM-VEH-023",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 17,
+    "timestamp": "2026-12-03T11:58:10.869244",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1103 KBH",
+    "reason": null,
+    "detail": {
+      "category": "TAMU",
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "IN_GATE",
+      "qr_token": "QR-SIM-9303e0be9d1949d3a201fc2fb8ac8c3c",
+      "session_id": 6,
+      "sim_id": "SIM-VEH-022",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 16,
+    "timestamp": "2026-12-03T11:58:10.863800",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1102 KBH",
+    "reason": null,
+    "detail": {
+      "category": "TAMU",
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "IN_GATE",
+      "qr_token": "QR-SIM-fe1b7252479b474084e904fe2231230b",
+      "session_id": 5,
+      "sim_id": "SIM-VEH-021",
+      "vehicle_type": "MOBIL"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 15,
+    "timestamp": "2026-12-03T11:58:10.851872",
+    "event_type": "ANPR_LOW_CONFIDENCE",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1001 PB",
+    "reason": "Keyakinan ANPR di bawah ambang simulasi 85%; gerbang tetap tertutup.",
+    "detail": {
+      "confidence_score": 72.4,
+      "gate_action": "STAY_CLOSED",
+      "gate_lane": "IN_GATE",
+      "preset_id": "LOW_CONFIDENCE"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 10,
+    "timestamp": "2026-12-03T11:58:10.808334",
+    "event_type": "NON_WHITELIST",
+    "actor": "SYSTEM",
+    "plate_number": "B 1102 KBH",
+    "reason": "Plat tidak terdaftar pada Sivitas Whitelist ANPR simulasi.",
+    "detail": {
+      "gate_action": "STAY_CLOSED",
+      "gate_lane": "IN_GATE",
+      "preset_id": "GUEST_NON_WHITELIST"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 9,
+    "timestamp": "2026-12-03T11:58:10.801598",
+    "event_type": "ANPR_AUTO_GATE_OPEN",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1001 PB",
+    "reason": "Sivitas whitelist terverifikasi; gerbang virtual dibuka otomatis.",
+    "detail": {
+      "direction": "EXIT",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "OUT_GATE",
+      "preset_id": "SIVITAS_EXIT",
+      "transaction_code": "EXIT_RECORDED"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 8,
+    "timestamp": "2026-12-03T11:58:10.795956",
+    "event_type": "EXIT_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1001 PB",
+    "reason": null,
+    "detail": {
+      "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "OUT_GATE",
+      "session_id": 2,
+      "tariff_amount": 0
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 7,
+    "timestamp": "2026-12-03T11:58:10.786044",
+    "event_type": "DUPLICATE_ENTRY",
+    "actor": "SYSTEM",
+    "plate_number": "DK1001PB",
+    "reason": "Vehicle already has an active parking session",
+    "detail": {
+      "code": "DUPLICATE_ENTRY",
+      "gate_action": "STAY_CLOSED",
+      "gate_lane": "IN_GATE"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 6,
+    "timestamp": "2026-12-03T11:58:10.779844",
+    "event_type": "ANPR_AUTO_GATE_OPEN",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1001 PB",
+    "reason": "Sivitas whitelist terverifikasi; gerbang virtual dibuka otomatis.",
+    "detail": {
+      "direction": "ENTRY",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "preset_id": "SIVITAS_WHITELIST_VALID",
+      "transaction_code": "ENTRY_RECORDED"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 5,
+    "timestamp": "2026-12-03T11:58:10.774093",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1001 PB",
+    "reason": null,
+    "detail": {
+      "category": "SIVITAS",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "qr_token": null,
+      "session_id": 2,
+      "sim_id": "SIM-VEH-001",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 4,
+    "timestamp": "2026-12-03T11:58:10.764334",
+    "event_type": "ANPR_AUTO_GATE_OPEN",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1001 PB",
+    "reason": "Sivitas whitelist terverifikasi; gerbang virtual dibuka otomatis.",
+    "detail": {
+      "direction": "EXIT",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "OUT_GATE",
+      "preset_id": "SIVITAS_EXIT",
+      "transaction_code": "EXIT_RECORDED"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 3,
+    "timestamp": "2026-12-03T11:58:10.758707",
+    "event_type": "EXIT_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1001 PB",
+    "reason": null,
+    "detail": {
+      "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "OUT_GATE",
+      "session_id": 1,
+      "tariff_amount": 0
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 2,
+    "timestamp": "2026-12-03T11:58:10.747658",
+    "event_type": "ANPR_AUTO_GATE_OPEN",
+    "actor": "SYSTEM",
+    "plate_number": "DK\t1001\nPB",
+    "reason": "Sivitas whitelist terverifikasi; gerbang virtual dibuka otomatis.",
+    "detail": {
+      "direction": "ENTRY",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "preset_id": "SIVITAS_WHITELIST_VALID",
+      "transaction_code": "ENTRY_RECORDED"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 1,
+    "timestamp": "2026-12-03T11:58:10.741670",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "DK 1001 PB",
+    "reason": null,
+    "detail": {
+      "category": "SIVITAS",
+      "gate_action": "AUTO_OPEN",
+      "gate_lane": "IN_GATE",
+      "qr_token": null,
+      "session_id": 1,
+      "sim_id": "SIM-VEH-001",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 12,
+    "timestamp": "2026-12-03T10:30:00",
+    "event_type": "EXIT_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1102 KBH",
+    "reason": null,
+    "detail": {
+      "billed_hours": 3,
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "OUT_GATE",
+      "session_id": 3,
+      "tariff_amount": 9000
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 14,
+    "timestamp": "2026-12-03T09:00:00",
+    "event_type": "LOST_TICKET_RESOLVED",
+    "actor": "QC-OP-01",
+    "plate_number": "B 1103 KBH",
+    "reason": "Tiket simulasi hilang",
+    "detail": {
+      "base_tariff_amount": 2000,
+      "lost_ticket_penalty": 10000,
+      "session_id": 4,
+      "tariff_amount": 12000,
+      "tariff_disclaimer": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI) — Bukan tarif resmi Poltrada Bali (Simulasi Akademik)"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 13,
+    "timestamp": "2026-12-03T08:00:00",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1103 KBH",
+    "reason": null,
+    "detail": {
+      "category": "TAMU",
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "IN_GATE",
+      "qr_token": "QR-SIM-c11a45a6e5264c0981679fdc6dddf61c",
+      "session_id": 4,
+      "sim_id": "SIM-VEH-022",
+      "vehicle_type": "MOTOR"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  },
+  {
+    "id": 11,
+    "timestamp": "2026-12-03T08:00:00",
+    "event_type": "ENTRY_RECORDED",
+    "actor": "SYSTEM",
+    "plate_number": "B 1102 KBH",
+    "reason": null,
+    "detail": {
+      "category": "TAMU",
+      "gate_action": "OPEN_VALID_TRANSACTION",
+      "gate_lane": "IN_GATE",
+      "qr_token": "QR-SIM-e0f2000ac76749f68cbc6f92bdaa7040",
+      "session_id": 3,
+      "sim_id": "SIM-VEH-021",
+      "vehicle_type": "MOBIL"
+    },
+    "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+  }
+]

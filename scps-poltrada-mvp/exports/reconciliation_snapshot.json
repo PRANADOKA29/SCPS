@@ -1,0 +1,25 @@
+{
+  "current_occupied": 0,
+  "active_session_count": 0,
+  "audit_entry_count_since_reset": 0,
+  "audit_exit_count_since_reset": 0,
+  "audit_net_occupied_since_reset": 0,
+  "latest_reset_audit_id": 80,
+  "session_count_matches": true,
+  "audit_balance_matches": true,
+  "reconciled": true,
+  "audit_event_counts": {
+    "ANPR_AUTO_GATE_OPEN": 19,
+    "ANPR_LOW_CONFIDENCE": 1,
+    "AREA_FULL": 2,
+    "AUDIT_LOG_RESET": 1,
+    "DUPLICATE_ENTRY": 1,
+    "ENTRY_RECORDED": 39,
+    "EXIT_RECORDED": 13,
+    "LOST_TICKET_RESOLVED": 1,
+    "MANUAL_GATE_OVERRIDE": 1,
+    "MANUAL_OVERRIDE_REJECTED": 1,
+    "NON_WHITELIST": 1
+  },
+  "data_label": "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)"
+}

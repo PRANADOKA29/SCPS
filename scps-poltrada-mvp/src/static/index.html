@@ -1,0 +1,2122 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Antarmuka simulasi akademik Smart Campus Parking System."
+    >
+    <title>SCPS — Simulasi Parkir Kampus</title>
+    <script>
+      document.documentElement.dataset.mode =
+        window.location.pathname === "/admin" ? "admin" : "user";
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #172a3a;
+        --muted: #647789;
+        --paper: #f3f6f7;
+        --panel: #fff;
+        --line: #dce5e8;
+        --teal: #087f78;
+        --teal-dark: #075d59;
+        --teal-pale: #e2f4f1;
+        --amber: #8c5700;
+        --amber-pale: #fff3d4;
+        --red: #a53d3d;
+        --shadow: 0 14px 38px rgb(23 42 58 / 7%);
+        font-family:
+          "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 86% 0%, #dcefea 0, transparent 32rem),
+          var(--paper);
+        color: var(--ink);
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      .shell {
+        width: min(1240px, calc(100% - 36px));
+        margin: 0 auto;
+        padding: 28px 0 48px;
+      }
+
+      .topbar,
+      .brand,
+      .top-actions,
+      .section-heading,
+      .panel-heading,
+      .offline-row,
+      .meter-label,
+      .audit-toolbar {
+        display: flex;
+        align-items: center;
+      }
+
+      .topbar,
+      .section-heading,
+      .panel-heading,
+      .offline-row,
+      .meter-label,
+      .audit-toolbar {
+        justify-content: space-between;
+      }
+
+      .brand {
+        gap: 12px;
+      }
+
+      .mark {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        border-radius: 14px;
+        background: var(--teal);
+        color: white;
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+      }
+
+      .brand-name {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 750;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-subtitle,
+      .eyebrow,
+      .muted,
+      .hint {
+        color: var(--muted);
+      }
+
+      .brand-subtitle {
+        margin: 3px 0 0;
+        font-size: 12px;
+      }
+
+      .top-actions {
+        gap: 10px;
+      }
+
+      .badge,
+      .connection {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 31px;
+        padding: 6px 11px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.045em;
+      }
+
+      .badge {
+        background: var(--amber-pale);
+        color: var(--amber);
+      }
+
+      .connection {
+        background: var(--teal-pale);
+        color: var(--teal-dark);
+        letter-spacing: 0;
+      }
+
+      .connection.offline {
+        background: #fae7e5;
+        color: var(--red);
+      }
+
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+        gap: 24px;
+        margin: 36px 0 24px;
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 720px;
+        margin: 0;
+        font-size: clamp(29px, 4vw, 43px);
+        letter-spacing: -0.045em;
+        line-height: 1.08;
+      }
+
+      .hero-copy {
+        max-width: 670px;
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.65;
+      }
+
+      .disclaimer {
+        max-width: 325px;
+        padding: 12px 15px;
+        border: 1px solid #e8d8ae;
+        border-radius: 13px;
+        background: #fffaf0;
+        color: #70531e;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .disclaimer strong {
+        display: block;
+        margin-bottom: 3px;
+        color: #684800;
+      }
+
+      .admin-security-warning {
+        margin: 0 0 18px;
+        padding: 13px 15px;
+        border: 1px solid #e3aaa5;
+        border-radius: 13px;
+        background: #fff4f3;
+        color: #742e2e;
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      .admin-security-warning strong {
+        display: block;
+        margin-bottom: 3px;
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .metric,
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        background: var(--panel);
+        box-shadow: var(--shadow);
+      }
+
+      .metric {
+        min-height: 114px;
+        padding: 17px 19px;
+      }
+
+      .metric-label {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      .metric-value {
+        margin: 10px 0 0;
+        font-size: 29px;
+        font-weight: 780;
+        letter-spacing: -0.045em;
+      }
+
+      .metric-value small {
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0;
+      }
+
+      .occupancy {
+        margin-top: 15px;
+      }
+
+      .meter-label {
+        margin-bottom: 7px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      progress {
+        display: block;
+        width: 100%;
+        height: 8px;
+        overflow: hidden;
+        border: 0;
+        border-radius: 999px;
+        background: #e8eff0;
+      }
+
+      progress::-webkit-progress-bar {
+        border-radius: 999px;
+        background: #e8eff0;
+      }
+
+      progress::-webkit-progress-value {
+        border-radius: 999px;
+        background: linear-gradient(90deg, #0d9b8e, #0a6e70);
+      }
+
+      progress::-moz-progress-bar {
+        border-radius: 999px;
+        background: var(--teal);
+      }
+
+      .section-heading {
+        margin: 32px 0 14px;
+      }
+
+      .section-heading h2 {
+        margin: 0;
+        font-size: 19px;
+        letter-spacing: -0.025em;
+      }
+
+      .section-heading p {
+        margin: 5px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .workbench {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+      }
+
+      .panel {
+        padding: 20px;
+      }
+
+      .panel-heading {
+        align-items: flex-start;
+        margin-bottom: 17px;
+      }
+
+      .panel-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .panel-icon {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        flex: 0 0 auto;
+        place-items: center;
+        border-radius: 11px;
+        background: var(--teal-pale);
+        color: var(--teal-dark);
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .panel-heading h3 {
+        margin: 0;
+        font-size: 15px;
+      }
+
+      .panel-heading p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .field {
+        margin-bottom: 12px;
+      }
+
+      label {
+        display: block;
+        margin: 0 0 6px;
+        color: #43586a;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        min-height: 41px;
+        padding: 10px 11px;
+        border: 1px solid #d5e0e4;
+        border-radius: 9px;
+        outline: none;
+        background: #fff;
+        color: var(--ink);
+        font-size: 12px;
+      }
+
+      textarea {
+        min-height: 74px;
+        resize: vertical;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: #54aaa4;
+        box-shadow: 0 0 0 3px rgb(8 127 120 / 10%);
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+      }
+
+      .primary,
+      .secondary {
+        min-height: 39px;
+        padding: 9px 14px;
+        border: 0;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 750;
+        transition:
+          transform 120ms ease,
+          background 120ms ease;
+      }
+
+      .primary {
+        background: var(--teal);
+        color: white;
+      }
+
+      .primary:hover {
+        background: var(--teal-dark);
+        transform: translateY(-1px);
+      }
+
+      .secondary {
+        border: 1px solid var(--line);
+        background: #f8fafb;
+        color: var(--ink);
+      }
+
+      .secondary:hover {
+        background: #edf3f4;
+      }
+
+      .result {
+        min-height: 22px;
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+      }
+
+      .result strong {
+        color: var(--ink);
+      }
+
+      .hint {
+        margin: 10px 0 0;
+        font-size: 10px;
+        line-height: 1.5;
+      }
+
+      .offline-panel {
+        grid-column: 1 / -1;
+        background:
+          linear-gradient(120deg, rgb(226 244 241 / 55%), transparent 58%),
+          var(--panel);
+      }
+
+      .offline-row {
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .offline-copy {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .switch-label {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0;
+        color: var(--ink);
+        font-size: 12px;
+      }
+
+      .switch-label input {
+        width: 17px;
+        min-height: 17px;
+        accent-color: var(--teal);
+      }
+
+      .offline-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .audit-panel {
+        margin-top: 15px;
+      }
+
+      .audit-toolbar {
+        margin-bottom: 14px;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        white-space: nowrap;
+      }
+
+      th {
+        padding: 10px 9px;
+        border-bottom: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+
+      td {
+        max-width: 280px;
+        padding: 11px 9px;
+        border-bottom: 1px solid #eef2f3;
+        font-size: 11px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .event-pill {
+        display: inline-block;
+        padding: 5px 7px;
+        border-radius: 6px;
+        background: #edf4f5;
+        color: #345364;
+        font-size: 9px;
+        font-weight: 800;
+      }
+
+      .table-empty {
+        padding: 24px 10px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        margin-top: 20px;
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .footer strong {
+        color: #405768;
+      }
+
+      html[data-mode="user"] .admin-only {
+        display: none !important;
+      }
+
+      .top-actions {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .nav-links a,
+      .nav-links button {
+        min-height: 34px;
+        padding: 8px 11px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: white;
+        color: var(--ink);
+        font-size: 11px;
+        font-weight: 750;
+        text-decoration: none;
+      }
+
+      .nav-links a[aria-current="page"] {
+        border-color: var(--teal);
+        background: var(--teal-pale);
+        color: var(--teal-dark);
+      }
+
+      .anpr-section {
+        margin-top: 30px;
+      }
+
+      .anpr-workbench {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+        gap: 15px;
+      }
+
+      .preset-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      .preset-button {
+        min-height: 44px;
+        padding: 9px 11px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #f8fafb;
+        color: var(--ink);
+        font-size: 11px;
+        font-weight: 750;
+        text-align: left;
+      }
+
+      .preset-button:hover,
+      .preset-button:focus-visible {
+        border-color: var(--teal);
+        background: var(--teal-pale);
+      }
+
+      .preset-button:disabled {
+        cursor: wait;
+        opacity: 0.65;
+      }
+
+      .anpr-feed {
+        position: relative;
+        display: grid;
+        min-height: 270px;
+        place-items: center;
+        overflow: hidden;
+        border: 1px solid #264352;
+        border-radius: 13px;
+        background:
+          linear-gradient(0deg, rgb(5 23 32 / 72%), rgb(5 23 32 / 28%)),
+          repeating-linear-gradient(0deg, #173440 0 1px, transparent 1px 5px),
+          linear-gradient(135deg, #426577, #0d2634 72%);
+        color: white;
+      }
+
+      .feed-tag {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        padding: 6px 8px;
+        border: 1px solid rgb(255 255 255 / 28%);
+        border-radius: 6px;
+        background: rgb(5 23 32 / 55%);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+
+      .simulated-vehicle {
+        position: absolute;
+        right: 12%;
+        bottom: 30px;
+        width: 72%;
+        height: 92px;
+        border: 1px solid rgb(255 255 255 / 27%);
+        border-radius: 48px 48px 18px 18px;
+        background: linear-gradient(180deg, #93aab3, #455d68);
+        opacity: 0.64;
+      }
+
+      .simulated-plate {
+        position: absolute;
+        right: 37%;
+        bottom: 44px;
+        min-width: 126px;
+        padding: 7px 10px;
+        border: 3px solid #d5e0df;
+        border-radius: 4px;
+        background: #f6f7ee;
+        color: #14242a;
+        font-family: Consolas, monospace;
+        font-size: 15px;
+        font-weight: 800;
+        text-align: center;
+      }
+
+      .bounding-box {
+        position: absolute;
+        right: 31%;
+        bottom: 35px;
+        width: 190px;
+        height: 58px;
+        border: 3px solid #aebdc1;
+        border-radius: 5px;
+        box-shadow: 0 0 0 999px rgb(3 14 19 / 12%);
+        transition: border-color 180ms ease, box-shadow 180ms ease;
+      }
+
+      .bounding-box[data-status="GREEN_WHITELIST"] {
+        border-color: #52e19b;
+        box-shadow: 0 0 18px rgb(82 225 155 / 38%);
+      }
+
+      .bounding-box[data-status="YELLOW_LOW_CONFIDENCE"] {
+        border-color: #ffd05f;
+        box-shadow: 0 0 18px rgb(255 208 95 / 38%);
+      }
+
+      .bounding-box[data-status="RED_REJECTED"] {
+        border-color: #ff7777;
+        box-shadow: 0 0 18px rgb(255 119 119 / 38%);
+      }
+
+      .scan-summary {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .scan-stat {
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #f8fafb;
+      }
+
+      .scan-stat span {
+        display: block;
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .scan-stat strong {
+        display: block;
+        margin-top: 4px;
+        font-size: 13px;
+      }
+
+      .pipeline {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .pipeline-step {
+        min-height: 86px;
+        padding: 11px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: #f8fafb;
+      }
+
+      .pipeline-step[data-state="done"] {
+        border-color: #83c8ad;
+        background: #eef9f4;
+      }
+
+      .pipeline-step[data-state="rejected"] {
+        border-color: #e6a3a3;
+        background: #fff3f2;
+      }
+
+      .pipeline-step[data-state="pending"] {
+        border-color: #e4c875;
+        background: #fff9e8;
+      }
+
+      .pipeline-step span {
+        display: block;
+        color: var(--muted);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .pipeline-step strong {
+        display: block;
+        margin-top: 7px;
+        font-size: 11px;
+        line-height: 1.4;
+      }
+
+      .gate-visual {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        min-height: 100px;
+        margin-top: 13px;
+        padding: 14px;
+        border-radius: 12px;
+        background: #eef3f4;
+        transition: background 180ms ease;
+      }
+
+      .gate-visual.is-open {
+        background: var(--teal-pale);
+      }
+
+      .gate-visual[data-state="rejected"] {
+        background: #fae7e5;
+      }
+
+      .gate-post {
+        position: relative;
+        width: 18px;
+        height: 60px;
+        flex: 0 0 auto;
+        border-radius: 4px;
+        background: #506977;
+      }
+
+      .gate-arm {
+        position: absolute;
+        top: 8px;
+        left: 11px;
+        width: 138px;
+        height: 11px;
+        transform: rotate(0);
+        transform-origin: 6px 50%;
+        border-radius: 8px;
+        background: repeating-linear-gradient(90deg, #f8f8f1 0 23px, #db5a52 23px 42px);
+        transition: transform 450ms cubic-bezier(0.2, 0.8, 0.3, 1);
+      }
+
+      .gate-visual.is-open .gate-arm {
+        transform: rotate(-38deg);
+      }
+
+      .gate-copy {
+        margin-left: 132px;
+      }
+
+      .gate-copy span {
+        display: block;
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .gate-copy strong {
+        display: block;
+        margin-top: 4px;
+        font-size: 13px;
+      }
+
+      .gate-divider {
+        margin: 18px 0;
+        border: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .gate-hint {
+        margin: -4px 0 12px;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.5;
+      }
+
+      .whitelist-panel {
+        margin-top: 15px;
+      }
+
+      .whitelist-table td {
+        white-space: normal;
+      }
+
+      .admin-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .danger-button {
+        border-color: #edc8c8;
+        background: #fff4f3;
+        color: #8e3030;
+      }
+
+      .policy-dialog {
+        width: min(720px, calc(100% - 28px));
+        max-height: min(82vh, 760px);
+        padding: 0;
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: 0 24px 80px rgb(10 30 40 / 30%);
+        color: var(--ink);
+      }
+
+      .policy-dialog::backdrop {
+        background: rgb(12 27 36 / 62%);
+        backdrop-filter: blur(3px);
+      }
+
+      .policy-content {
+        padding: 22px;
+      }
+
+      .policy-content h2 {
+        margin: 0 0 8px;
+      }
+
+      .policy-content h3 {
+        margin: 20px 0 5px;
+        font-size: 14px;
+      }
+
+      .policy-content p {
+        margin: 0;
+        color: #506374;
+        font-size: 12px;
+        line-height: 1.65;
+      }
+
+      .policy-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: flex-start;
+      }
+
+      @media (max-width: 850px) {
+        .hero {
+          grid-template-columns: 1fr;
+          align-items: start;
+        }
+
+        .disclaimer {
+          max-width: none;
+        }
+
+        .anpr-workbench {
+          grid-template-columns: 1fr;
+        }
+
+        .metrics {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 620px) {
+        .shell {
+          width: min(100% - 24px, 520px);
+          padding-top: 17px;
+        }
+
+        .brand-subtitle {
+          display: none;
+        }
+
+        .top-actions {
+          align-items: flex-end;
+          flex-direction: column;
+          gap: 5px;
+        }
+
+        .nav-links {
+          flex-wrap: wrap;
+          justify-content: flex-end;
+        }
+
+        .badge,
+        .connection {
+          min-height: 27px;
+          padding: 5px 9px;
+          font-size: 9px;
+        }
+
+        .hero {
+          margin-top: 28px;
+        }
+
+        .workbench {
+          grid-template-columns: 1fr;
+        }
+
+        .pipeline {
+          grid-template-columns: 1fr;
+        }
+
+        .offline-panel {
+          grid-column: auto;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+
+        .footer {
+          flex-direction: column;
+        }
+
+        .gate-copy {
+          margin-left: 105px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">SC</div>
+          <div>
+            <p class="brand-name">Smart Campus Parking</p>
+            <p class="brand-subtitle">Poltrada Bali · Simulator lokal</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span class="badge">DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)</span>
+          <span class="connection" id="connection"><span class="dot"></span>Memuat status</span>
+          <nav class="nav-links" aria-label="Navigasi mode">
+            <a href="/" id="user-nav">Gerbang / User</a>
+            <a href="/admin" id="admin-nav">Admin / Operator</a>
+            <button type="button" id="policy-open">Kebijakan ANPR</button>
+          </nav>
+        </div>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Area parkir tunggal · In-Gate &amp; Out-Gate virtual</p>
+          <h1 id="page-title">Operasional parkir, dalam mode simulasi.</h1>
+          <p class="hero-copy">
+            Saksikan deteksi plat sintetis, pemeriksaan whitelist sivitas, dan
+            keputusan palang virtual. Tidak ada kamera atau gerbang fisik.
+          </p>
+        </div>
+        <aside class="disclaimer">
+          <strong>Tarif simulasi akademik</strong>
+          <p>DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI) — Bukan tarif resmi Poltrada Bali (Simulasi Akademik).</p>
+          Tidak ada pembayaran riil atau kendali palang fisik.
+        </aside>
+      </section>
+
+      <aside class="admin-security-warning admin-only" role="alert">
+        <strong>Peringatan tata kelola akses Admin</strong>
+        Rute <code>/admin</code> belum memiliki autentikasi produksi dan hanya boleh
+        dijalankan pada jaringan presentasi tepercaya (trusted LAN). Override
+        gerbang dan penyelesaian tiket hilang wajib mencatat
+        <code>operator_id</code> minimal 3 karakter serta <code>alasan</code>
+        minimal 5 karakter ke <code>audit_logs</code>.
+      </aside>
+
+      <section class="metrics" aria-label="Ringkasan area parkir">
+        <article class="metric">
+          <p class="metric-label">Kendaraan di area</p>
+          <p class="metric-value"><span id="occupied">—</span><small> / <span id="capacity">25</span> slot</small></p>
+          <div class="occupancy">
+            <div class="meter-label"><span>Okupansi</span><span id="available">— slot tersedia</span></div>
+            <progress id="occupancy-meter" max="25" value="0">0%</progress>
+          </div>
+        </article>
+        <article class="metric">
+          <p class="metric-label">Sivitas aktif</p>
+          <p class="metric-value"><span id="sivitas-count">—</span><small> / kuota 15</small></p>
+        </article>
+        <article class="metric">
+          <p class="metric-label">Tamu aktif</p>
+          <p class="metric-value"><span id="tamu-count">—</span><small> / kuota 10</small></p>
+        </article>
+        <article class="metric admin-only">
+          <p class="metric-label">Antrean offline</p>
+          <p class="metric-value"><span id="pending-count">—</span><small> event pending</small></p>
+        </article>
+      </section>
+
+      <section class="anpr-section" aria-labelledby="anpr-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="anpr-title">Live Simulated ANPR Feed</h2>
+            <p>Preset sintetis untuk demonstrasi browser; bukan video atau kamera nyata.</p>
+          </div>
+        </div>
+        <div class="anpr-workbench">
+          <article class="panel">
+            <div class="panel-heading">
+              <div class="panel-title-wrap">
+                <span class="panel-icon" aria-hidden="true">ANPR</span>
+                <div>
+                  <h3>Preset Demo 1-Klik</h3>
+                  <p>Pilih skenario untuk memanggil POST /api/anpr/scan.</p>
+                </div>
+              </div>
+            </div>
+            <div class="preset-grid" id="preset-buttons" aria-label="Preset simulasi ANPR">
+              <span class="muted">Memuat preset simulasi…</span>
+            </div>
+            <p class="hint">Semua plat dan hasil deteksi adalah DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI).</p>
+            <p class="result" id="anpr-result" aria-live="polite"></p>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div class="panel-title-wrap">
+                <span class="panel-icon" aria-hidden="true">FEED</span>
+                <div>
+                  <h3>Hasil deteksi visual</h3>
+                  <p>Bounding box mengikuti hasil engine ANPR simulasi.</p>
+                </div>
+              </div>
+            </div>
+            <div class="anpr-feed" aria-label="Ilustrasi feed kendaraan simulasi">
+              <span class="feed-tag">SIMULATED FEED · NON-OPERASIONAL</span>
+              <div class="simulated-vehicle" aria-hidden="true"></div>
+              <div class="simulated-plate" id="anpr-plate">BELUM ADA SCAN</div>
+              <div class="bounding-box" id="anpr-box" data-status="IDLE" aria-hidden="true"></div>
+            </div>
+            <div class="scan-summary">
+              <div class="scan-stat">
+                <span>Confidence score</span>
+                <strong id="confidence-score">—</strong>
+              </div>
+              <div class="scan-stat">
+                <span>Whitelist sivitas</span>
+                <strong id="whitelist-status">Belum dipindai</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel" style="margin-top: 15px">
+          <div class="panel-heading">
+            <div class="panel-title-wrap">
+              <span class="panel-icon" aria-hidden="true">FLOW</span>
+              <div>
+                <h3>Pipeline Keputusan 3-Tahap</h3>
+                <p>Alasan penolakan maupun pembukaan ditampilkan dan masuk ke audit trail.</p>
+              </div>
+            </div>
+          </div>
+          <ol class="pipeline" aria-live="polite">
+            <li class="pipeline-step" id="pipeline-detection" data-state="idle">
+              <span>1 · Deteksi &amp; OCR plat</span>
+              <strong>Menunggu preset demo</strong>
+            </li>
+            <li class="pipeline-step" id="pipeline-whitelist" data-state="idle">
+              <span>2 · Cek whitelist sivitas</span>
+              <strong>Belum diverifikasi</strong>
+            </li>
+            <li class="pipeline-step" id="pipeline-gate" data-state="idle">
+              <span>3 · Status palang gerbang</span>
+              <strong>Menunggu keputusan</strong>
+            </li>
+          </ol>
+        </article>
+      </section>
+
+      <section aria-labelledby="gate-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="gate-title">In-Gate &amp; Out-Gate</h2>
+            <p>Pilih sivitas whitelist atau kendaraan tamu simulasi untuk jalur masuk dan keluar.</p>
+          </div>
+        </div>
+
+        <div class="workbench">
+          <article class="panel">
+            <div class="panel-heading">
+              <div class="panel-title-wrap">
+                <span class="panel-icon" aria-hidden="true">IN</span>
+                <div>
+                  <h3>In-Gate · Jalur Masuk</h3>
+                  <p>Whitelist sivitas ANPR atau kendaraan non-sivitas dengan token QR.</p>
+                </div>
+              </div>
+            </div>
+            <form id="entry-sivitas-form">
+              <div class="field">
+                <label for="entry-sivitas-plate">Daftar Demo Sivitas Terdaftar (Whitelist)</label>
+                <select id="entry-sivitas-plate">
+                  <option value="">Memuat daftar sivitas simulasi…</option>
+                </select>
+              </div>
+              <button class="primary" type="submit">Masuk sivitas via ANPR</button>
+            </form>
+            <p class="result" id="entry-sivitas-result" aria-live="polite"></p>
+
+            <hr class="gate-divider">
+            <h4>Daftar Demo Kendaraan Non-Sivitas</h4>
+            <p class="gate-hint">Pilih kendaraan tamu simulasi atau masukkan plat uji terdaftar untuk menerbitkan token.</p>
+            <form id="entry-form">
+              <div class="field">
+                <label for="entry-plate">Kendaraan tamu simulasi</label>
+                <select id="entry-plate">
+                  <option value="">Memuat daftar kendaraan…</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="entry-plate-input">Input plat simulasi In-Gate (opsional)</label>
+                <input id="entry-plate-input" autocomplete="off" placeholder="Contoh: B 1102 KBH">
+              </div>
+              <button class="primary" type="submit">Validasi &amp; catat kendaraan masuk</button>
+            </form>
+            <p class="result" id="entry-result" aria-live="polite"></p>
+            <div class="gate-visual" id="ingate-gate-visual" data-state="closed" aria-live="polite">
+              <div class="gate-post" aria-hidden="true"><div class="gate-arm"></div></div>
+              <div class="gate-copy">
+                <span>Palang In-Gate · simulasi</span>
+                <strong id="ingate-gate-state">CLOSED</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div class="panel-title-wrap">
+                <span class="panel-icon" aria-hidden="true">OUT</span>
+                <div>
+                  <h3>Out-Gate · Jalur Keluar</h3>
+                  <p>Whitelist sivitas via ANPR atau kendaraan tamu via plat/token QR.</p>
+                </div>
+              </div>
+            </div>
+            <form id="exit-sivitas-form">
+              <div class="field">
+                <label for="exit-sivitas-plate">Daftar Demo Sivitas Whitelist untuk keluar</label>
+                <select id="exit-sivitas-plate">
+                  <option value="">Memuat daftar sivitas simulasi…</option>
+                </select>
+              </div>
+              <button class="primary" type="submit">Keluar sivitas via ANPR</button>
+            </form>
+            <p class="result" id="exit-sivitas-result" aria-live="polite"></p>
+
+            <hr class="gate-divider">
+            <h4>Daftar Demo Kendaraan Non-Sivitas</h4>
+            <p class="gate-hint">Pilih kendaraan tamu aktif atau masukkan plat/token simulasi untuk validasi keluar.</p>
+            <form id="exit-form">
+              <div class="field">
+                <label for="exit-plate">Kendaraan tamu simulasi</label>
+                <select id="exit-plate">
+                  <option value="">Pilih kendaraan simulasi</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="exit-identifier">Input plat atau token QR simulasi Out-Gate</label>
+                <input id="exit-identifier" autocomplete="off" placeholder="Plat tamu atau QR-SIM-…">
+              </div>
+              <button class="primary" type="submit">Validasi &amp; catat kendaraan keluar</button>
+            </form>
+            <p class="result" id="exit-result" aria-live="polite"></p>
+            <div class="gate-visual" id="outgate-gate-visual" data-state="closed" aria-live="polite">
+              <div class="gate-post" aria-hidden="true"><div class="gate-arm"></div></div>
+              <div class="gate-copy">
+                <span>Palang Out-Gate · simulasi</span>
+                <strong id="outgate-gate-state">CLOSED</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel admin-only">
+            <div class="panel-heading">
+              <div class="panel-title-wrap">
+                <span class="panel-icon" aria-hidden="true">LT</span>
+                <div>
+                  <h3>Penanganan tiket hilang</h3>
+                  <p>Wajib operator dan alasan · DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)</p>
+                </div>
+              </div>
+            </div>
+            <form id="lost-form">
+              <div class="field">
+                <label for="lost-plate">Pelat kendaraan tamu</label>
+                <select id="lost-plate" required>
+                  <option value="">Memuat kendaraan tamu…</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="lost-operator">ID operator</label>
+                  <input id="lost-operator" placeholder="PETUGAS-01" minlength="3" required>
+                </div>
+                <div class="field">
+                  <label for="lost-reason">Alasan penyelesaian</label>
+                  <input id="lost-reason" placeholder="Tiket tidak ditemukan" minlength="5" required>
+                </div>
+              </div>
+              <button class="primary" type="submit">Selesaikan tiket hilang</button>
+            </form>
+            <p class="result" id="lost-result" aria-live="polite"></p>
+          </article>
+
+          <article class="panel admin-only">
+            <div class="panel-heading">
+              <div class="panel-title-wrap">
+                <span class="panel-icon" aria-hidden="true">OVR</span>
+                <div>
+                  <h3>Manual gate override</h3>
+                  <p>Hanya pencatatan aksi simulasi; tidak mengendalikan gerbang nyata</p>
+                </div>
+              </div>
+            </div>
+            <form id="override-form">
+              <div class="form-row">
+                <div class="field">
+                  <label for="override-action">Aksi</label>
+                  <select id="override-action">
+                    <option value="OPEN_GATE">OPEN_GATE</option>
+                    <option value="CLOSE_GATE">CLOSE_GATE</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="override-plate">Pelat (opsional)</label>
+                  <input id="override-plate" placeholder="DK 1001 PB">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="override-operator">ID operator</label>
+                  <input id="override-operator" placeholder="PETUGAS-01" minlength="3" required>
+                </div>
+                <div class="field">
+                  <label for="override-reason">Alasan wajib</label>
+                  <input id="override-reason" placeholder="Jelaskan alasan override" minlength="5" required>
+                </div>
+              </div>
+              <button class="primary" type="submit">Catat override</button>
+            </form>
+            <p class="result" id="override-result" aria-live="polite"></p>
+          </article>
+
+          <article class="panel offline-panel admin-only">
+            <div class="offline-row">
+              <div>
+                <div class="panel-title-wrap">
+                  <span class="panel-icon" aria-hidden="true">OFF</span>
+                  <div>
+                    <h3>Ketahanan mode offline</h3>
+                    <p class="offline-copy">Event disimpan lokal lalu ditandai tersinkron saat kembali online. Tidak ada server eksternal.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="offline-actions">
+                <label class="switch-label" for="offline-toggle">
+                  <input id="offline-toggle" type="checkbox">
+                  Mode offline
+                </label>
+                <button class="secondary" id="sync-button" type="button">Sinkronkan antrean</button>
+              </div>
+            </div>
+            <p class="result" id="offline-result" aria-live="polite"></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel admin-only whitelist-panel" aria-labelledby="whitelist-title">
+        <div class="audit-toolbar">
+          <div class="panel-heading" style="margin: 0">
+            <div class="panel-title-wrap">
+              <span class="panel-icon" aria-hidden="true">WL</span>
+              <div>
+                <h3 id="whitelist-title">Sivitas Whitelist Simulasi</h3>
+                <p>Master data sintetis untuk pencocokan ANPR · hanya untuk demonstrasi.</p>
+              </div>
+            </div>
+          </div>
+          <span class="badge">15 SLOT PRIORITAS</span>
+        </div>
+        <div class="table-wrap">
+          <table class="whitelist-table">
+            <thead>
+              <tr><th>Sim ID</th><th>Plat simulasi</th><th>Jenis kendaraan</th><th>Status whitelist</th></tr>
+            </thead>
+            <tbody id="whitelist-body">
+              <tr><td class="table-empty" colspan="4">Memuat daftar sivitas simulasi…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel admin-only" style="margin-top: 15px" aria-labelledby="admin-tools-title">
+        <div class="audit-toolbar">
+          <div class="panel-heading" style="margin: 0">
+            <div class="panel-title-wrap">
+              <span class="panel-icon" aria-hidden="true">OPS</span>
+              <div>
+                <h3 id="admin-tools-title">Kontrol Admin / Operator</h3>
+                <p>Hanya pencatatan aksi simulasi; tidak mengendalikan perangkat fisik.</p>
+              </div>
+            </div>
+          </div>
+          <div class="admin-actions">
+            <button class="secondary" id="export-audit" type="button">Ekspor audit CSV</button>
+            <button class="secondary danger-button" id="reset-demo" type="button">Reset Kondisi Awal Simulasi</button>
+          </div>
+        </div>
+        <div class="scan-summary" aria-label="Status rekonsiliasi data">
+          <div class="scan-stat">
+            <span>current_occupied / sesi IN_PARK</span>
+            <strong id="reconciliation-sessions">Memeriksa…</strong>
+          </div>
+          <div class="scan-stat">
+            <span>Saldo transaksi audit sejak reset</span>
+            <strong id="reconciliation-audit">Memeriksa…</strong>
+          </div>
+          <div class="scan-stat">
+            <span>Rekonsiliasi</span>
+            <strong id="reconciliation-status">Memeriksa…</strong>
+          </div>
+        </div>
+        <p class="result" id="reset-result" aria-live="polite"></p>
+      </section>
+
+      <section class="panel admin-only audit-panel" aria-labelledby="audit-title">
+        <div class="audit-toolbar">
+          <div class="panel-heading" style="margin: 0">
+            <div class="panel-title-wrap">
+              <span class="panel-icon" aria-hidden="true">LOG</span>
+              <div>
+                <h3 id="audit-title">Audit trail</h3>
+                <p>Event terbaru dari log append-only · label data simulasi</p>
+              </div>
+            </div>
+          </div>
+          <button class="secondary" id="refresh-button" type="button">Perbarui</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Waktu</th>
+                <th>Event</th>
+                <th>Operator</th>
+                <th>Pelat</th>
+                <th>Alasan</th>
+                <th>Detail</th>
+              </tr>
+            </thead>
+            <tbody id="audit-body">
+              <tr><td class="table-empty" colspan="6">Memuat audit trail…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <dialog class="policy-dialog" id="policy-dialog" aria-labelledby="policy-title">
+        <div class="policy-content">
+          <div class="policy-head">
+            <div>
+              <span class="badge">DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)</span>
+              <h2 id="policy-title">Kebijakan Penggunaan Teknologi ANPR</h2>
+              <p>Ringkasan Bab 5 PRD v4.0 untuk simulasi web akademik.</p>
+            </div>
+            <button class="secondary" id="policy-close" type="button" aria-label="Tutup kebijakan">Tutup</button>
+          </div>
+          <h3>1. Privasi Data &amp; Anonimisasi</h3>
+          <p>Gunakan hanya plat, identitas pemegang, dan ilustrasi kendaraan sintetis atau sampel akademik yang disetujui. Jangan tampilkan NIK, nomor telepon, alamat rumah, atau foto wajah secara publik.</p>
+          <h3>2. Retensi Data Simulasi</h3>
+          <p>Data whitelist, sesi, dan audit hanya untuk siklus pengembangan, presentasi, dan evaluasi. Reset demo menghapus sesi dan antrean offline, serta meninggalkan event AUDIT_LOG_RESET; audit trail aplikasi bersifat append-only.</p>
+          <h3>3. Hak Akses &amp; Pemisahan Peran</h3>
+          <p>UI Gerbang/User hanya menjalankan preset, melihat kapasitas, dan mencoba alur tamu. UI Admin menampilkan whitelist simulasi, tiket hilang, override tervalidasi, mode offline, reset, dan ekspor audit. Pemisahan ini adalah batas antarmuka demo, bukan sistem autentikasi produksi.</p>
+          <h3>4. Batasan Penggunaan Non-Operasional</h3>
+          <p>ANPR hanya memodelkan pembukaan otomatis untuk sivitas terdaftar; kendaraan tamu memakai token QR simulasi dan hanya menggerakkan palang virtual setelah transaksi valid. Dilarang memakai simulasi ini untuk surveillance individu, tilang/sanksi otomatis, pelacakan di luar kampus, atau menghubungkannya ke aktuator gerbang fisik.</p>
+          <h3>5. Etika &amp; Human-in-the-Loop</h3>
+          <p>Setiap keputusan dan penolakan menampilkan alasan serta dicatat di audit. Plat non-whitelist dan confidence OCR di bawah 85% tidak membuka gerbang otomatis; hasil meragukan harus ditinjau manusia. Sistem mengakui kemungkinan salah baca OCR dan tidak menggantikan pertimbangan operator.</p>
+          <h3>6. Risiko Rute Admin &amp; Audit Sensitif</h3>
+          <p>Rute <code>/admin</code> belum memiliki autentikasi produksi. Jalankan hanya pada jaringan presentasi tepercaya (trusted LAN), jangan terhubungkan langsung ke internet, dan jangan gunakan tanpa lapisan akses produksi. Setiap override gerbang atau penyelesaian tiket hilang harus mencantumkan ID operator minimal 3 karakter dan alasan minimal 5 karakter; aksi valid atau ditolak dicatat append-only pada audit_logs.</p>
+        </div>
+      </dialog>
+
+      <footer class="footer">
+        <span><strong>SCPS Prototype</strong> · DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)</span>
+        <span>Tanpa hardware fisik, biometrik, atau payment gateway riil</span>
+      </footer>
+    </main>
+
+    <script>
+      const $ = (selector) => document.querySelector(selector);
+      const isAdminMode = document.documentElement.dataset.mode === "admin";
+      const simulationLabel = "DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI)";
+      const currency = new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0,
+      });
+      let currentVehicles = [];
+      const presetButtons = {
+        SIVITAS_WHITELIST_VALID: "Sivitas Masuk Whitelist",
+        SIVITAS_EXIT: "Sivitas Keluar",
+        GUEST_NON_WHITELIST: "Tamu Non-Whitelist",
+        LOW_CONFIDENCE: "Plat Low Confidence (<85%)",
+      };
+
+      if (isAdminMode) {
+        $("#page-title").textContent = "Konsol Admin / Operator Simulasi";
+        $("#gate-title").textContent = "Simulasi Gerbang & Operasi";
+        $("#admin-nav").setAttribute("aria-current", "page");
+      } else {
+        $("#user-nav").setAttribute("aria-current", "page");
+      }
+
+      async function api(path, options = {}) {
+        const response = await fetch(path, {
+          ...options,
+          headers: {
+            "Content-Type": "application/json",
+            ...(options.headers || {}),
+          },
+        });
+        const body = await response.json();
+        if (!response.ok) {
+          const errorBody = body.detail && !Array.isArray(body.detail)
+            ? body.detail
+            : body;
+          const error = new Error(
+            errorBody.message || errorBody.code || "Permintaan gagal.",
+          );
+          error.code = errorBody.code;
+          error.dataLabel = errorBody.data_label || body.data_label;
+          throw error;
+        }
+        return body;
+      }
+
+      function showResult(selector, text, failed = false) {
+        const element = $(selector);
+        element.replaceChildren(document.createTextNode(text));
+        element.style.color = failed ? "var(--red)" : "var(--muted)";
+      }
+
+      function formatGateError(error) {
+        const parts = [error.message];
+        if (error.code && error.code !== error.message) parts.push(error.code);
+        parts.push(error.dataLabel || simulationLabel);
+        return `${parts.join(" · ")}.`;
+      }
+
+      function appendCell(row, value) {
+        const cell = document.createElement("td");
+        cell.textContent = value == null || value === "" ? "—" : String(value);
+        row.append(cell);
+        return cell;
+      }
+
+      function setVehicleOptions(select, vehicles, category) {
+        const currentValue = select.value;
+        const options = vehicles.filter(
+          (vehicle) => !category || vehicle.category === category,
+        );
+        select.replaceChildren();
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Pilih kendaraan simulasi";
+        select.append(placeholder);
+        for (const vehicle of options) {
+          const option = document.createElement("option");
+          option.value = vehicle.plate_number;
+          option.textContent =
+            `${vehicle.plate_number} · ${vehicle.category} · ${vehicle.vehicle_type}` +
+            (vehicle.in_park ? " · sedang parkir" : " · belum parkir");
+          select.append(option);
+        }
+        if (options.some((vehicle) => vehicle.plate_number === currentValue)) {
+          select.value = currentValue;
+        }
+      }
+
+      async function refreshDashboard() {
+        const [status, vehicles] = await Promise.all([
+          api("/api/status"),
+          api("/api/vehicles"),
+        ]);
+        currentVehicles = vehicles;
+        const [auditLogs, reconciliation] = isAdminMode
+          ? await Promise.all([
+              api("/api/audit-logs?limit=30"),
+              api("/api/admin/reconciliation"),
+            ])
+          : [[], null];
+        $("#occupied").textContent = status.occupied_total;
+        $("#capacity").textContent = status.capacity;
+        $("#available").textContent = `${status.available_total} slot tersedia`;
+        $("#sivitas-count").textContent = status.sivitas_count;
+        $("#tamu-count").textContent = status.tamu_count;
+        $("#pending-count").textContent = status.offline_pending_count;
+        const meter = $("#occupancy-meter");
+        meter.max = status.capacity;
+        meter.value = status.occupied_total;
+        const connection = $("#connection");
+        connection.classList.toggle("offline", status.offline_mode);
+        connection.replaceChildren(
+          Object.assign(document.createElement("span"), { className: "dot" }),
+          document.createTextNode(status.offline_mode ? "Mode offline" : "Sistem lokal aktif"),
+        );
+        $("#offline-toggle").checked = status.offline_mode;
+
+        setVehicleOptions($("#entry-sivitas-plate"), vehicles, "SIVITAS");
+        setVehicleOptions($("#entry-plate"), vehicles, "TAMU");
+        setVehicleOptions($("#exit-sivitas-plate"), vehicles, "SIVITAS");
+        setVehicleOptions($("#exit-plate"), vehicles, "TAMU");
+        setVehicleOptions($("#lost-plate"), vehicles, "TAMU");
+        renderWhitelist(vehicles);
+        if (isAdminMode) {
+          renderAuditLogs(auditLogs);
+          renderReconciliation(reconciliation);
+        }
+      }
+
+      function renderReconciliation(result) {
+        $("#reconciliation-sessions").textContent =
+          `${result.current_occupied} / ${result.active_session_count}`;
+        $("#reconciliation-audit").textContent =
+          String(result.audit_net_occupied_since_reset);
+        $("#reconciliation-status").textContent = result.reconciled
+          ? "SELARAS"
+          : "PERLU PEMERIKSAAN";
+        $("#reconciliation-status").style.color = result.reconciled
+          ? "var(--teal-dark)"
+          : "var(--red)";
+      }
+
+      function renderWhitelist(vehicles) {
+        const body = $("#whitelist-body");
+        body.replaceChildren();
+        const sivitas = vehicles.filter((vehicle) => vehicle.category === "SIVITAS");
+        if (!sivitas.length) {
+          const row = document.createElement("tr");
+          const cell = document.createElement("td");
+          cell.className = "table-empty";
+          cell.colSpan = 4;
+          cell.textContent = "Whitelist sivitas simulasi kosong.";
+          row.append(cell);
+          body.append(row);
+          return;
+        }
+        for (const vehicle of sivitas) {
+          const row = document.createElement("tr");
+          appendCell(row, vehicle.sim_id);
+          appendCell(row, vehicle.plate_number);
+          appendCell(row, vehicle.vehicle_type);
+          appendCell(row, "AKTIF · DATA SIMULASI");
+          body.append(row);
+        }
+      }
+
+      async function renderPresetButtons() {
+        const presets = await api("/api/anpr/presets");
+        const container = $("#preset-buttons");
+        container.replaceChildren();
+        for (const preset of presets) {
+          const button = document.createElement("button");
+          button.className = "preset-button";
+          button.type = "button";
+          button.dataset.presetId = preset.preset_id;
+          button.textContent = presetButtons[preset.preset_id] || preset.label;
+          button.setAttribute("aria-label", `${button.textContent}, preset simulasi`);
+          container.append(button);
+        }
+      }
+
+      function setPipelineStep(selector, state, text) {
+        const step = $(selector);
+        step.dataset.state = state;
+        step.querySelector("strong").textContent = text;
+      }
+
+      function animateVirtualGate(lane, action, label) {
+        const gatePrefix = lane === "in" ? "ingate" : "outgate";
+        const gate = $(`#${gatePrefix}-gate-visual`);
+        const gateState = $(`#${gatePrefix}-gate-state`);
+        window.clearTimeout(gate.closeTimer);
+        const open = action === "open";
+        const rejected = action === "rejected";
+        gate.classList.toggle("is-open", open);
+        gate.dataset.state = open ? "open" : rejected ? "rejected" : "closed";
+        gateState.textContent = label || (open ? "OPEN · VALID" : rejected ? "STAY_CLOSED" : "CLOSED");
+        if (open || rejected) {
+          gate.closeTimer = window.setTimeout(
+            () => animateVirtualGate(lane, "closed"),
+            open ? 2600 : 3200,
+          );
+        }
+      }
+
+      function renderANPRResult(result, laneOverride = null) {
+        const confidence = Number(result.confidence_score);
+        const lowConfidence = confidence < 85;
+        const status = [
+          "GREEN_WHITELIST",
+          "YELLOW_LOW_CONFIDENCE",
+          "RED_REJECTED",
+        ].includes(result.bounding_box_status)
+          ? result.bounding_box_status
+          : "RED_REJECTED";
+        $("#anpr-box").dataset.status = status;
+        $("#anpr-plate").textContent = result.plate_detected || "PLAT TIDAK TERBACA";
+        $("#confidence-score").textContent = Number.isFinite(confidence)
+          ? `${confidence.toFixed(1)}%`
+          : "—";
+        $("#whitelist-status").textContent = lowConfidence
+          ? "Belum diverifikasi · confidence <85%"
+          : result.whitelist_verified
+            ? "Terverifikasi"
+            : "Tidak terverifikasi";
+
+        setPipelineStep(
+          "#pipeline-detection",
+          result.plate_detected ? "done" : "rejected",
+          result.plate_detected
+            ? `${result.plate_detected} · ${confidence.toFixed(1)}%`
+            : "Plat tidak terbaca",
+        );
+        setPipelineStep(
+          "#pipeline-whitelist",
+          lowConfidence
+            ? "pending"
+            : result.whitelist_verified
+              ? "done"
+              : "rejected",
+          lowConfidence
+            ? "Ditunda: confidence di bawah 85%"
+            : result.whitelist_verified
+              ? "Sivitas terdaftar"
+              : "Tidak ditemukan",
+        );
+        const opened = result.gate_action === "AUTO_OPEN";
+        const lane = laneOverride || (result.direction === "EXIT" ? "out" : "in");
+        setPipelineStep(
+          "#pipeline-gate",
+          opened ? "done" : "rejected",
+          opened ? "AUTO-OPEN (ANPR)" : "CLOSED · " + (result.code || "DITOLAK"),
+        );
+        animateVirtualGate(
+          lane,
+          opened ? "open" : "rejected",
+          opened ? "AUTO-OPEN (ANPR)" : "STAY_CLOSED",
+        );
+        showResult(
+          "#anpr-result",
+          `${result.reason_message || result.code} · ${result.data_label}`,
+          !opened,
+        );
+      }
+
+      async function scanPreset(
+        presetId,
+        button,
+        plateNumber = null,
+        laneOverride = null,
+        resultSelector = "#anpr-result",
+      ) {
+        const buttons = [...document.querySelectorAll(".preset-button")];
+        buttons.forEach((item) => { item.disabled = true; });
+        showResult(resultSelector, "Menjalankan validasi ANPR simulasi…");
+        try {
+          const requestBody = { preset_id: presetId };
+          if (plateNumber) requestBody.plate_number = plateNumber;
+          const response = await fetch("/api/anpr/scan", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(requestBody),
+          });
+          const result = await response.json();
+          renderANPRResult(result, laneOverride);
+          if (laneOverride) {
+            showResult(
+              resultSelector,
+              `${result.reason_message || result.code} · ${result.data_label || simulationLabel}`,
+              result.gate_action !== "AUTO_OPEN",
+            );
+          }
+          if (response.ok && result.gate_action === "AUTO_OPEN") {
+            await refreshDashboard();
+          } else if (isAdminMode) {
+            await refreshDashboard();
+          }
+          return result;
+        } catch (error) {
+          if (laneOverride) {
+            animateVirtualGate(laneOverride, "rejected", "STAY_CLOSED");
+          }
+          showResult("#anpr-result", error.message, true);
+          if (laneOverride) {
+            showResult(
+              resultSelector,
+              `${error.message} · ${error.dataLabel || simulationLabel}`,
+              true,
+            );
+          }
+        } finally {
+          buttons.forEach((item) => { item.disabled = false; });
+          if (button) button.focus();
+        }
+      }
+
+      function renderAuditLogs(logs) {
+        const body = $("#audit-body");
+        body.replaceChildren();
+        if (!logs.length) {
+          const row = document.createElement("tr");
+          const cell = document.createElement("td");
+          cell.className = "table-empty";
+          cell.colSpan = 6;
+          cell.textContent = "Belum ada event audit.";
+          row.append(cell);
+          body.append(row);
+          return;
+        }
+        for (const log of logs) {
+          const row = document.createElement("tr");
+          appendCell(row, log.timestamp);
+          const eventCell = appendCell(row, "");
+          const pill = document.createElement("span");
+          pill.className = "event-pill";
+          pill.textContent = log.event_type;
+          eventCell.append(pill);
+          appendCell(row, log.actor);
+          appendCell(row, log.plate_number);
+          appendCell(row, log.reason);
+          appendCell(row, JSON.stringify(log.detail));
+          body.append(row);
+        }
+      }
+
+      $("#preset-buttons").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-preset-id]");
+        if (button) scanPreset(button.dataset.presetId, button);
+      });
+
+      $("#policy-open").addEventListener("click", () => {
+        $("#policy-dialog").showModal();
+      });
+
+      $("#policy-close").addEventListener("click", () => {
+        $("#policy-dialog").close();
+      });
+
+      $("#export-audit").addEventListener("click", async () => {
+        try {
+          const response = await fetch("/api/audit-logs/export.csv");
+          if (!response.ok) throw new Error("Ekspor audit gagal.");
+          const blob = await response.blob();
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "scps-audit-simulasi.csv";
+          link.click();
+          window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showResult(
+            "#reset-result",
+            `Ekspor audit CSV selesai · DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI).`,
+          );
+        } catch (error) {
+          showResult("#reset-result", error.message, true);
+        }
+      });
+
+      $("#reset-demo").addEventListener("click", async () => {
+        if (!window.confirm("Reset sesi simulasi ke kondisi awal? Audit trail append-only tetap disimpan.")) {
+          return;
+        }
+        try {
+          const result = await api("/api/admin/reset-demo", { method: "POST" });
+          animateVirtualGate("in", "closed");
+          animateVirtualGate("out", "closed");
+          showResult(
+            "#reset-result",
+            `Kondisi awal dipulihkan · ${result.occupancy.capacity} slot kosong · ${result.data_label}.`,
+          );
+          await refreshDashboard();
+        } catch (error) {
+          showResult("#reset-result", error.message, true);
+        }
+      });
+
+      $("#entry-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const plateNumber =
+          $("#entry-plate-input").value.trim() || $("#entry-plate").value;
+        if (!plateNumber) {
+          animateVirtualGate("in", "rejected", "STAY_CLOSED");
+          showResult(
+            "#entry-result",
+            `Pilih atau masukkan plat simulasi terlebih dahulu · ${simulationLabel}.`,
+            true,
+          );
+          return;
+        }
+        const matchedVehicle = currentVehicles.find(
+          (vehicle) =>
+            vehicle.plate_number.replace(/\s+/g, "").toUpperCase() ===
+            plateNumber.replace(/\s+/g, "").toUpperCase(),
+        );
+        if (matchedVehicle && matchedVehicle.category === "SIVITAS") {
+          await scanPreset(
+            "SIVITAS_WHITELIST_VALID",
+            event.submitter,
+            plateNumber,
+            "in",
+            "#entry-result",
+          );
+          return;
+        }
+        try {
+          const result = await api("/api/gate/entry", {
+            method: "POST",
+            body: JSON.stringify({ plate_number: plateNumber }),
+          });
+          animateVirtualGate("in", "open", "OPEN · QR VALID");
+          const token = ` · Token QR simulasi: ${result.qr_token}`;
+          showResult(
+            "#entry-result",
+            `In-Gate dibuka setelah validasi transaksi. Masuk tercatat${token} · ${result.data_label}.`,
+          );
+          await refreshDashboard();
+        } catch (error) {
+          animateVirtualGate("in", "rejected", "STAY_CLOSED");
+          showResult("#entry-result", formatGateError(error), true);
+          await refreshDashboard();
+        }
+      });
+
+      $("#entry-plate").addEventListener("change", () => {
+        $("#entry-plate-input").value = "";
+      });
+
+      $("#entry-sivitas-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const plateNumber = $("#entry-sivitas-plate").value;
+        if (!plateNumber) {
+          animateVirtualGate("in", "rejected", "STAY_CLOSED");
+          showResult(
+            "#entry-sivitas-result",
+            `Pilih sivitas dari daftar whitelist simulasi · ${simulationLabel}.`,
+            true,
+          );
+          return;
+        }
+        await scanPreset(
+          "SIVITAS_WHITELIST_VALID",
+          event.submitter,
+          plateNumber,
+          "in",
+          "#entry-sivitas-result",
+        );
+      });
+
+      $("#exit-sivitas-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const plateNumber = $("#exit-sivitas-plate").value;
+        if (!plateNumber) {
+          animateVirtualGate("out", "rejected", "STAY_CLOSED");
+          showResult(
+            "#exit-sivitas-result",
+            `Pilih sivitas dari daftar whitelist simulasi · ${simulationLabel}.`,
+            true,
+          );
+          return;
+        }
+        await scanPreset(
+          "SIVITAS_EXIT",
+          event.submitter,
+          plateNumber,
+          "out",
+          "#exit-sivitas-result",
+        );
+      });
+
+      $("#exit-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const identifier =
+          $("#exit-identifier").value.trim() || $("#exit-plate").value;
+        if (!identifier) {
+          animateVirtualGate("out", "rejected", "STAY_CLOSED");
+          showResult(
+            "#exit-result",
+            `Masukkan plat atau token QR simulasi terlebih dahulu · ${simulationLabel}.`,
+            true,
+          );
+          return;
+        }
+        const normalizedIdentifier = identifier.replace(/\s+/g, "").toUpperCase();
+        const matchingVehicle = currentVehicles.find(
+          (vehicle) =>
+            vehicle.plate_number.replace(/\s+/g, "").toUpperCase() ===
+            normalizedIdentifier,
+        );
+        if (matchingVehicle && matchingVehicle.category === "SIVITAS") {
+          await scanPreset(
+            "SIVITAS_EXIT",
+            event.submitter,
+            matchingVehicle.plate_number,
+            "out",
+            "#exit-result",
+          );
+          return;
+        }
+        try {
+          const result = await api("/api/gate/exit", {
+            method: "POST",
+            body: JSON.stringify({ identifier }),
+          });
+          animateVirtualGate("out", "open", "OPEN · EXIT VALID");
+          showResult(
+            "#exit-result",
+            `Out-Gate dibuka setelah validasi transaksi. Keluar tercatat · Durasi ${result.duration_minutes} menit · Tarif ${currency.format(result.tariff_amount)} · ${result.data_label}.`,
+          );
+          await refreshDashboard();
+        } catch (error) {
+          animateVirtualGate("out", "rejected", "STAY_CLOSED");
+          showResult("#exit-result", formatGateError(error), true);
+          await refreshDashboard();
+        }
+      });
+
+      $("#exit-plate").addEventListener("change", () => {
+        $("#exit-identifier").value = "";
+      });
+
+      $("#lost-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        try {
+          const result = await api("/api/lost-ticket/resolve", {
+            method: "POST",
+            body: JSON.stringify({
+              plate_number: $("#lost-plate").value,
+              operator_id: $("#lost-operator").value,
+              reason: $("#lost-reason").value,
+            }),
+          });
+          showResult(
+            "#lost-result",
+            `Tiket diselesaikan · Nominal simulasi ${currency.format(result.tariff_amount)} · DATA SIMULASI (NON-OPERASIONAL POLTRADA BALI).`,
+          );
+          await refreshDashboard();
+        } catch (error) {
+          showResult("#lost-result", error.message, true);
+          await refreshDashboard();
+        }
+      });
+
+      $("#override-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        try {
+          const result = await api("/api/gate/override", {
+            method: "POST",
+            body: JSON.stringify({
+              action: $("#override-action").value,
+              operator_id: $("#override-operator").value,
+              reason: $("#override-reason").value,
+              plate_number: $("#override-plate").value || null,
+            }),
+          });
+          showResult(
+            "#override-result",
+            `Override ${result.action} dicatat oleh ${result.actor} pada ${result.timestamp}. Palang fisik tidak dikendalikan.`,
+          );
+          await refreshDashboard();
+        } catch (error) {
+          showResult("#override-result", error.message, true);
+          await refreshDashboard();
+        }
+      });
+
+      $("#offline-toggle").addEventListener("change", async (event) => {
+        try {
+          const result = await api("/api/offline/mode", {
+            method: "POST",
+            body: JSON.stringify({ enabled: event.target.checked }),
+          });
+          const message = result.offline_mode
+            ? "Mode offline simulasi aktif. Event gerbang akan masuk antrean lokal."
+            : `${result.synced_count} event offline ditandai tersinkron secara simulasi.`;
+          showResult("#offline-result", message);
+          await refreshDashboard();
+        } catch (error) {
+          event.target.checked = !event.target.checked;
+          showResult("#offline-result", error.message, true);
+        }
+      });
+
+      $("#sync-button").addEventListener("click", async () => {
+        try {
+          const result = await api("/api/offline/sync", { method: "POST" });
+          showResult(
+            "#offline-result",
+            `${result.synced_count} event disinkronkan secara simulasi; ${result.offline_pending_count} masih pending.`,
+          );
+          await refreshDashboard();
+        } catch (error) {
+          showResult("#offline-result", error.message, true);
+        }
+      });
+
+      $("#refresh-button").addEventListener("click", async () => {
+        try {
+          await refreshDashboard();
+        } catch (error) {
+          showResult("#offline-result", error.message, true);
+        }
+      });
+
+      Promise.all([refreshDashboard(), renderPresetButtons()]).catch((error) => {
+        $("#connection").textContent = "API tidak tersedia";
+        $("#connection").classList.add("offline");
+        showResult("#anpr-result", error.message, true);
+      });
+      window.setInterval(() => {
+        refreshDashboard().catch(() => {
+          $("#connection").textContent = "API tidak tersedia";
+          $("#connection").classList.add("offline");
+        });
+      }, 5000);
+    </script>
+  </body>
+</html>
